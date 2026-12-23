@@ -57,7 +57,8 @@ rotate it.
   checked.
 - Queues, events, search, container registry: in one region, say what stops working without
   them. Medium, or High if the main function needs them.
-- Login, payment or other outside providers named in question 1: not checked here, so say it.- Zone redundancy missing, with nothing else wrong: Low.
+- Login, payment or other outside providers named in question 1: not checked here, so say it.
+- Zone redundancy missing, with nothing else wrong: Low.
 - No alerts or no written plan: Medium. Never tested: Medium.
 - Another cloud or provider: apply the same ideas (one region, single copy, untested
   recovery), say the incident itself was Azure's, and do not name that provider's settings
