@@ -27,7 +27,8 @@ page when you can and tell the user if it differs.
   Microsoft's own authorized security scans. Microsoft reports no evidence of malicious
   activity or unauthorized access, and says data durability was not at risk. Access was lost.
 - Many services that depend on Storage were affected, among them virtual machines, App Service,
-  Kubernetes Service, SQL Database, Cosmos DB and Key Vault.
+  Kubernetes Service, SQL Database, PostgreSQL flexible server, Cosmos DB and Key Vault. The
+  full list is in [data.json](data.json).
 - The permanent fix for the defect was estimated for April 2027.
 
 **What redundancy would and would not have done.** The review does not say whether accounts
@@ -37,6 +38,8 @@ with more redundancy fared better. Never say that a setting "would have prevente
   of **one region**. Neither covers the loss of the region.
 - `GRS` and `GZRS` also copy to a second region, with a delay. The app **cannot read** that
   copy unless the account is `RA-GRS` or `RA-GZRS`, or a failover is performed.
+- `RA-GRS` and `RA-GZRS` give a copy that can only be **read**. Uploads and other writes to the
+  primary region still fail.
 - A second copy helps only if the app knows how to use it, and this incident touched more than
   one region.
 
@@ -87,7 +90,7 @@ The person needs `az` signed in (`az login`, which they run themselves) and the 
    ```bash
    az storage account list --subscription <id> --query "[].{name:name, resourceGroup:resourceGroup, region:location, redundancy:sku.name}" -o table
    ```
-5. No query can see how the app behaves. Ask questions 2, 7, 8 and 9 of the
+5. No query can see how the app behaves. Ask questions 2, 5, 7, 8, 9 and 10 of the
    [questionnaire](references/questionnaire.md) as well.
 
 ### Queries
@@ -123,7 +126,9 @@ region, so rank them below region findings.
 ## Mode B, questionnaire
 
 Follow [references/questionnaire.md](references/questionnaire.md). At most 10 questions, **one
-per message**, plain language, "I don't know" always accepted. No Azure access or commands.
+per message**, plain language, "I don't know" always accepted. No Azure access or commands
+(reading Microsoft's public pages is fine). The mode A or B choice does not count as one of
+the 10.
 
 ## Output
 
@@ -142,7 +147,11 @@ Priority:
 - **Unknown**: the person could not answer and no query covers it. Say how to find out. Never
   turn an unknown into "fine".
 
-Then:
+Start with one sentence giving the overall result. If the person gave a tolerable downtime,
+compare it with this incident (about 11 hours to recover over 99.9% of the data, 18 h 35 min
+to full mitigation).
+
+Then the table, followed by:
 
 1. **Recommended order of fixes**, numbered. Usually: find out the unknowns that could be
    High, make sure there is a written plan and a way to notice the outage, protect the data,
