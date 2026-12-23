@@ -1,0 +1,31 @@
+{
+  "incident": "Azure Storage and dependent services, failures and unavailability in multiple regions",
+  "tracking_id": "YG6T-SK8",
+  "source": {
+    "name": "Microsoft Azure status history, Preliminary Post Incident Review",
+    "url": "https://azure.status.microsoft/en-us/status/history/",
+    "read_on": "2026-12-22",
+    "stage": "preliminary (no final PIR published on the read date)"
+  },
+  "timeline_utc": {
+    "start": "2026-12-13T17:20Z",
+    "over_99_9_percent_of_data_accessible": "2026-12-14T04:30Z",
+    "all_storage_available_and_impact_mitigated": "2026-12-14T11:55Z"
+  },
+  "scope": "A subset of Azure Storage infrastructure across multiple Azure public cloud regions. Microsoft gives no number of regions.",
+  "cause": "A latent defect in the Host Agent (the host management service) made it stop on a subset of servers, and the platform takes a server out of service when that happens. It was triggered by an internal, authorized security scan that ended at about 18:25 UTC on 2026-12-13.",
+  "microsoft_statements": [
+    "No evidence of malicious activity or unauthorized access.",
+    "Customer data durability was not at risk. The incident affected access to data."
+  ],
+  "dependent_services_named": [
+    "Azure AI Search", "Azure App Service", "Azure Application Insights", "Azure Backup",
+    "Azure Container Registry", "Azure Cosmos DB", "Azure Data Explorer",
+    "Azure Database for PostgreSQL flexible server", "Azure Databricks", "Azure DevOps",
+    "Azure Elastic SAN", "Azure Event Hubs", "Azure Health Data Services", "Azure IoT Hub",
+    "Azure Key Vault", "Azure Kubernetes Service", "Azure Log Analytics", "Azure Logic Apps",
+    "Azure Monitor", "Azure Service Bus", "Azure SQL Database", "Azure SQL Managed Instance",
+    "Azure Storage", "Azure Virtual Machine Scale Sets", "Azure Virtual Machines", "Microsoft Fabric"
+  ],
+  "permanent_fix_estimate": "April 2027"
+}
