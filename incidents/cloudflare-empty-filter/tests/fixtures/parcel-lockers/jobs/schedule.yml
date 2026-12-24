@@ -1,0 +1,10 @@
+jobs:
+  - name: release-lockers
+    cron: "*/10 * * * *"
+    command: node jobs/release-lockers.js
+  - name: archive-photos
+    cron: "0 4 * * 0"
+    command: node jobs/archive-photos.js
+  - name: close-sessions
+    cron: "0 * * * *"
+    command: python reports/sessions.py
