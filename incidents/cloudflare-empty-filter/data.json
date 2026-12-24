@@ -1,0 +1,42 @@
+{
+  "incident": "Cloudflare outage of 20 February 2026: a cleanup task withdrew customer IP prefixes that were in use",
+  "source": {
+    "name": "Cloudflare blog, Cloudflare outage on February 20, 2026",
+    "url": "https://blog.cloudflare.com/cloudflare-outage-february-20-2026/",
+    "published_on": "2026-02-21",
+    "last_modified_on": "2026-07-22",
+    "read_on": "2026-12-24"
+  },
+  "timeline_utc": {
+    "code_merged": "2026-02-05T21:53Z",
+    "release_completed": "2026-02-20T17:46Z",
+    "impact_start": "2026-02-20T17:56Z",
+    "task_stopped_by_an_engineer": "2026-02-20T18:46Z",
+    "impact_end": "2026-02-20T23:03Z"
+  },
+  "cause": "A new cleanup sub-task requested the prefixes pending deletion with the pending_delete parameter and no value. The server compared the value with an empty string, ignored the filter and returned all BYOIP prefixes. The sub-task treated every returned prefix as pending deletion.",
+  "scope": {
+    "affected": "A subset of customers of Bring Your Own IP (BYOIP). Not all of Cloudflare.",
+    "prefixes_withdrawn": 1100,
+    "byoip_prefixes_total": 4306,
+    "share_of_byoip_prefixes": "25%",
+    "not_restorable_from_the_dashboard": "About 300, because their service configuration had been removed from the edge"
+  },
+  "testing_gaps": [
+    "Tests did not cover the task runner changing user data on its own, without explicit input.",
+    "The mock data used to simulate the change was insufficient."
+  ],
+  "announced_measures": [
+    "Standardize the API schema, so that a parameter like this one can be validated.",
+    "Separate configured state from operational state, using snapshots that can be rolled back.",
+    "Detect changes that are too fast or too broad, and stop them."
+  ],
+  "cloudflare_statements": [
+    "It was not caused by malicious activity of any kind.",
+    "The change was part of Code Orange: Fail Small, its own resilience initiative."
+  ],
+  "inconsistencies_in_the_source": [
+    "The text gives a total duration of 6 hours and 7 minutes, but its timeline adds up to 5 hours and 7 minutes. This skill says 'more than 5 hours'.",
+    "The introduction gives 17:48 UTC as the start, and the timeline gives 17:56 UTC. This skill uses the timeline."
+  ]
+}
